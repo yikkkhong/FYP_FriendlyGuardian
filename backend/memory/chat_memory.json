@@ -1,6 +1,50 @@
 {
-  "activeConversationId": "MANUAL-1795845704219",
+  "activeConversationId": "MANUAL-1796023683241",
   "conversations": [
+    {
+      "id": "MANUAL-1796023683241",
+      "title": "a company parcel dilivery for your company is mi…",
+      "summary": "",
+      "messages": [
+        {
+          "role": "user",
+          "text": "a company parcel dilivery for your company is missing, please contact poslaju urgent",
+          "timestamp": "2026-11-30T07:32:18.435Z"
+        },
+        {
+          "role": "assistant",
+          "text": "RISK LEVEL: HIGH\n\nWHY:\n- Detected risk signals: OTP / Credential Theft, Urgency / Threat Tactic.\n- Suspicious patterns detected in message.\n\nRECOMMENDATION:\n- Do not click any links, transfer money, or share OTP/personal details.\n- Block the sender immediately and report to your bank or authorities.",
+          "timestamp": "2026-11-30T07:32:18.441Z",
+          "messageType": "analysis",
+          "sources": []
+        }
+      ],
+      "archived_messages": [],
+      "created_at": "2026-11-30T07:28:03.241Z",
+      "updated_at": "2026-11-30T07:32:18.441Z"
+    },
+    {
+      "id": "MANUAL-1796023640610",
+      "title": "somone tell me to send otp urgent",
+      "summary": "",
+      "messages": [
+        {
+          "role": "user",
+          "text": "somone tell me to send otp urgent",
+          "timestamp": "2026-11-30T07:27:21.955Z"
+        },
+        {
+          "role": "assistant",
+          "text": "RISK LEVEL: HIGH\n\nWHY:\n- You have time to check this.\n\nRECOMMENDATION:\n- Put the message aside.\n- Call someone you trust.",
+          "timestamp": "2026-11-30T07:27:21.964Z",
+          "messageType": "analysis",
+          "sources": []
+        }
+      ],
+      "archived_messages": [],
+      "created_at": "2026-11-30T07:27:20.610Z",
+      "updated_at": "2026-11-30T07:27:21.964Z"
+    },
     {
       "id": "MANUAL-1795845704219",
       "title": "What is a scam?",
@@ -17,11 +61,69 @@
           "timestamp": "2026-11-28T07:26:21.776Z",
           "messageType": "general",
           "sources": []
+        },
+        {
+          "role": "user",
+          "text": "Hi, this is a message from MayBank, your bank account is temporily blocked. We have detected illegal action. Please click this link to find more details https:maybank.com",
+          "timestamp": "2026-11-28T08:33:19.953Z"
+        },
+        {
+          "role": "assistant",
+          "text": "RISK LEVEL: HIGH\n\nWHY:\n- The link uses a generic domain (maybank.com) not the official subdomain (.maybank2u.com.ph or .maybank.com.sg). https://www.maybank.com.ph/en/personal/maybank2u/security-alert/phishing-email.page\n- The message claims account blockage and urges clicking a link, a common phishing tactic. https://www.straitstimes.com/asia/se-asia/malaysias-biggest-bank-warns-of-fake-maybank-website-used-by-scammers\n\nRECOMMENDATION:\n- Do not click the link; verify the bank’s status by logging in directly via the official website.  \n- Report the message to the bank’s official support channel and mark it as spam.",
+          "timestamp": "2026-11-28T08:33:19.959Z",
+          "messageType": "analysis",
+          "sources": [
+            {
+              "id": 1,
+              "url": "https://www.straitstimes.com/asia/se-asia/malaysias-biggest-bank-warns-of-fake-maybank-website-used-by-scammers",
+              "title": "Malaysia's biggest bank warns of fake Maybank website used by scammers | The Straits Times",
+              "summary": "It also reminded users not to be fooled by \"promotions\", especially when they are too good to be true, as they are commonly employed by hackers to trick people into visiting a fake website.\n\nIt encouraged users to visit its official online platforms for details about ongoing campaigns.\n\nThe fake Maybank2u website - which promised a chance to win a new mobile phone as part of a \"100th anniversary gift raffle\" - was brought to light by Twitter user @rejaie. [...] The post instructs users to click a link which will direct them to the fake site, requiring them to input their username and password, which could be used by scammers to gain access to their accounts.\n\nMalayan Banking Bhd (Maybank) ur"
+            },
+            {
+              "id": 2,
+              "url": "https://www.maybank.com.ph/en/personal/maybank2u/security-alert/phishing-email.page",
+              "title": "phishing-email",
+              "summary": "To determine if the Web address in your browser is a real Maybank in Philippines address, look for \".maybank2u.com.ph/\" or \".maybank.com.ph/\" immediately before the first \"/\". In the below examples, notice that there must be a \".\" before maybank2u.com.ph for the address to be legitimate.\n\nExamples of Real Maybank in Philippines Address:  \n  \n/...  \n\nTIP  \nNever click on a link in an e-mail if you are unsure of its origins, especially if the e-mail asks for personal information. [...] A phishing e-mail will sometimes request you to click on a link embedded within the e-mail. The link will direct you to a fake web site designed to look like the Bank's site. Very often, the embedded link within"
+            },
+            {
+              "id": 3,
+              "url": "https://www.trustpilot.com/review/maybank.com.sg",
+              "title": "Maybank is rated \"Average\" with 3.1 / 5 on Trustpilot",
+              "summary": "## This is not a scam bank\nThis is not a scam bank. I have been using it for over 3 years\n\nAugust 10, 2025\n\nUnprompted review\n\nUseful\n\nShare\n\nAdvertisement\n\nImage 21\n\nSilque Quik GB•132 reviews\n\nMar 1, 2026\n\nImage 22: Rated 2 out of 5 stars [...] ## Company details\n\n1.   Non-Bank Financial Service\n2.   also in\n3.   Alternative Financial Service\n4.   Finance Broker\n5.   Financial Consultant\n6.   Financial Institution\n7.   Investment Service\n\n  \n\n## Contact info\n\n   Singapore\n\n   maybank.com.sg\n\n3.1\n\n### Average\n\nImage 4: TrustScore 3 out of 5\n4 reviews\n\n5-star\n\n4-star\n\n3-star\n\n2-star\n\n1-star\n\n  \n\nHow is the TrustScore calculated?\n\nNo history of asking for reviews [...] For businesses\n\n  \n\n   "
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "[Uploaded Screenshot: testWrongGrammar_lazada.png]",
+          "timestamp": "2026-11-28T08:35:41.465Z",
+          "imageUrl": "/uploads/manual/MANUAL-1795845704219/1795854941461-testWrongGrammar_lazada.png",
+          "imageName": "testWrongGrammar_lazada.png",
+          "ocrText": "LAZADA BIG SALE Lowest Price ONLY In 10 Oct"
+        },
+        {
+          "role": "assistant",
+          "text": "RISK LEVEL: MEDIUM\n\nWHY:\n- The message uses generic promotional language without a verifiable source.  \n- No official link or contact details are provided, a common phishing tactic.\n\nRECOMMENDATION:\n- Check the official Lazada website or app for sale details.  \n- Do not click unknown links or provide personal information.",
+          "timestamp": "2026-11-28T08:35:43.099Z",
+          "messageType": "analysis",
+          "sources": []
+        },
+        {
+          "role": "user",
+          "text": "We noticed a login from a new device. If this was you, no action is required",
+          "timestamp": "2026-11-28T08:37:47.530Z"
+        },
+        {
+          "role": "assistant",
+          "text": "RISK LEVEL: LOW\n\nWHY:\n- The message contains no link or request for personal data, reducing phishing risk.\n- It uses generic wording typical of legitimate security alerts from many services.\n\nRECOMMENDATION:\n- Verify the notification by logging into your account directly via the official website or app.\n- If unsure, contact the service’s official support channel to confirm the login event.",
+          "timestamp": "2026-11-28T08:37:47.534Z",
+          "messageType": "analysis",
+          "sources": []
         }
       ],
       "archived_messages": [],
       "created_at": "2026-11-28T06:01:44.219Z",
-      "updated_at": "2026-11-28T07:26:21.776Z"
+      "updated_at": "2026-11-28T08:37:47.534Z"
     },
     {
       "id": "MANUAL-1795842856228",
