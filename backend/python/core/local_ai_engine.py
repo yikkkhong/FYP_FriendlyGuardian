@@ -8,8 +8,14 @@ from huggingface_hub.errors import LocalEntryNotFoundError
 from llama_cpp import Llama, LLAMA_SPLIT_MODE_NONE, llama_cpp
 from llama_cpp._ctypes_extensions import load_shared_library
 
-from speech_corrector import correct_text
+# from backend.python.audio.speech_corrector import correct_text
 from scam_fallback import analyze_scam_offline
+
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from audio.speech_corrector import correct_text
+
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")

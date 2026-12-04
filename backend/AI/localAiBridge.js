@@ -7,7 +7,7 @@ const isWindows = process.platform === "win32";
 const pythonExecutable = isWindows
   ? path.join(__dirname, "../python/venv/Scripts/python.exe")
   : path.join(__dirname, "../python/venv/bin/python");
-const engineScript = path.join(__dirname, "../python/local_ai_engine.py");
+const engineScript = path.join(__dirname, "../python/core/local_ai_engine.py");
 
 // 2. Launch a memory-resident local Python AI engine
 const aiProcess = spawn(pythonExecutable, [engineScript], {

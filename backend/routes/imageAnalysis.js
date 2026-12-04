@@ -70,8 +70,12 @@ function setupImageAnalysisRoute({
           ? path.join(__dirname, "../python/venv/Scripts/python.exe")
           : path.join(__dirname, "../python/venv/bin/python");
 
-        const scriptPath = path.join(__dirname, "../python/imageAnalysis.py");
-        let conversationId = req.body?.conversationId || chatMemory.getActiveConversationId();
+        const scriptPath = path.join(
+          __dirname,
+          "../python/forensics/imageAnalysis.py",
+        );
+        let conversationId =
+          req.body?.conversationId || chatMemory.getActiveConversationId();
         if (!conversationId || !chatMemory.getConversation(conversationId)) {
           conversationId = chatMemory.createConversation("New check").id;
         }

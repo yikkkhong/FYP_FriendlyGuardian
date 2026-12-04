@@ -10,7 +10,7 @@ const { chatWithManualAI, clearManualHistory } = require("./aiService");
 const chatMemory = require("../memory/chatMemory");
 
 function runAudioProfiler(destPath, wordCount) {
-  const pythonDir = path.resolve(__dirname, "../../python");
+  const pythonDir = path.resolve(__dirname, "../python");
   const python = path.join(
     pythonDir,
     "venv",
@@ -19,7 +19,11 @@ function runAudioProfiler(destPath, wordCount) {
   return new Promise((resolve, reject) => {
     const child = spawn(
       python,
-      [path.join(pythonDir, "audio_profiler.py"), destPath, String(wordCount)],
+      [
+        path.join(pythonDir, "audio", "audio_profiler.py"),
+        destPath,
+        String(wordCount),
+      ],
       { stdio: ["ignore", "pipe", "inherit"] },
     );
     let output = "";

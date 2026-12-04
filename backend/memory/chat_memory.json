@@ -1,94 +1,27 @@
 {
-  "activeConversationId": "MANUAL-1796383558481",
+  "activeConversationId": "MANUAL-1796389679944",
   "conversations": [
     {
-      "id": "MANUAL-1796383558481",
-      "title": "promotion on abcdefr.com",
+      "id": "MANUAL-1796389679944",
+      "title": "pls send me RM10000, I am hungry",
       "summary": "",
       "messages": [
         {
           "role": "user",
-          "text": "promotion on abcdefr.com",
-          "timestamp": "2026-12-04T11:26:00.585Z"
+          "text": "pls send me RM10000, I am hungry",
+          "timestamp": "2026-12-04T13:08:01.625Z"
         },
         {
           "role": "assistant",
-          "text": "RISK LEVEL: MEDIUM\n\nWHY:\n- Domain abcdefr.com is not verified in available evidence.  \n- No official terms or reputable source confirms legitimacy of the promotion.\n\nRECOMMENDATION:\n- Check the website’s contact info and privacy policy before providing personal data.  \n- Verify the promotion through an official retailer or trusted review site.",
-          "timestamp": "2026-12-04T11:26:00.593Z",
+          "text": "RISK LEVEL: LOW\n\nWHY:\n- Detected risk signals: Financial/Percentage Figure.\n- The user is sending a small amount of money, which is unlikely to cause significant financial\n\nRECOMMENDATION:\n- Stay cautious and double-check details if anything feels unusual.\n- Keep records of the message for your reference.\n- Ask someone you trust to review the message with you.",
+          "timestamp": "2026-12-04T13:08:01.633Z",
           "messageType": "analysis",
-          "sources": [
-            {
-              "id": 1,
-              "url": "https://abcstores.com/spotlight-promotion",
-              "title": "Spotlight Promotion",
-              "summary": "Offer is valid on NEW ONLINE ORDERS only. Not valid on previous purchases.  \nABC Stores reserves the right to add, remove, or modify terms on this promotion without prior notice. Other restrictions may apply.  \n Order processing:  \nOrder processing is the amount of time it takes us to prepare your order for shipping. Orders are not shipped or delivered on weekends or holidays. [...] Product substitutions may apply. Images reflect some of the available design options.\n\nFree gifts with purchase offers are limited to one free gift per order and are available while supplies last.\n\nNo promotional code or coupon required. Free gift will automatically be added to your cart once the qualifier is met"
-            },
-            {
-              "id": 2,
-              "url": "https://rocketreach.co/promotion-vault-profile_b5eb19bbf42e7bb3",
-              "title": "PROMOTION VAULT Information",
-              "summary": "Stop wasting time on surveys that no one answers. At Promotion Vault, we flip the script: reward first, collect insights second. It’s loyalty reimagined — instant value for members, real data and growth for you. With Promotion Vault you can: • Launch in 10 minutes, no code required • Automate rewards that trigger at the right moments • Pay only when rewards are redeemed — zero wasted budget • Collect insights with a 97% response-rate during reward activations The result: +15–20% average revenue [...] average revenue lift, higher conversions, more referrals, and lasting retention — all without adding operational lift. 💡🚀 [...] Looking for a particular PROMOTION VAULT employee's phone or ema"
-            },
-            {
-              "id": 3,
-              "url": "https://rocketreach.co/promotion-products-competitors_b4453295fa6bc632",
-              "title": "Promotion Products Competitors | Companies like Promotion Products",
-              "summary": "to deliver it all to you on time, on target and on budget. Companies of all sizes rely on us to create branded merchandise solutions, print catalogs, incentive solutions, eStores, managed programs, special order solutions and much more. As an industry leader, we offer you global services, partnerships with the industry's most recognized and requested brands, and a comprehensive service offering that makes us the only choice for your promotional marketing requirements. Our financial strength, [...] &lt;iframe src=\" height=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"&gt;&lt;/iframe&gt; Toggle navigation Log In Sign Up Company Information Email Format Management Technology Stack Competi"
-            }
-          ]
-        },
-        {
-          "role": "user",
-          "text": "[Uploaded Screenshot: prize.png]",
-          "timestamp": "2026-12-04T11:26:32.273Z",
-          "imageUrl": "/uploads/manual/MANUAL-1796383558481/1796383592270-prize.png",
-          "imageName": "prize.png",
-          "ocrText": "CONGRATS!! WDn RM9999 Contact us to get it https://faceebook.com"
-        },
-        {
-          "role": "assistant",
-          "text": "RISK LEVEL: HIGH\n\nWHY:\n- The link points to a non‑existent or spoofed domain (faceebook.com) resembling Facebook.  \n- No credible source confirms a legitimate promotion or contact method.\n\nRECOMMENDATION:\n- Do not click the link or provide any personal information.  \n- Verify the offer through the official Facebook site or reputable retailer.",
-          "timestamp": "2026-12-04T11:26:34.666Z",
-          "messageType": "analysis",
-          "sources": [
-            {
-              "id": 1,
-              "url": "http://www.faceebook.com/robots.txt",
-              "title": "http://www.faceebook.com/robots.txt",
-              "summary": "Disallow: /tr/\nDisallow: /tr?\nDisallow: /ufi/reaction/profile/browser/\nDisallow: /x/oauth/\nAllow: /ajax/bootloader-endpoint/\nAllow: /ajax/pagelet/generic.php/PagePostsSectionPagelet\nAllow: /careers/\nAllow: /safetycheck/\nUser-agent: Slurp\nDisallow: /\\/plugins/\\\nDisallow: /?\\next=\nDisallow: /a/bz?\nDisallow: /ajax/\nDisallow: /album.php\nDisallow: /business/\\&categories\nDisallow: /business/\\?categories\nDisallow: /business/help/search\\&query=\nDisallow: /business/help/search\\?query= [...] Disallow: /tr/\nDisallow: /tr?\nDisallow: /ufi/reaction/profile/browser/\nDisallow: /x/oauth/\nAllow: /ajax/bootloader-endpoint/\nAllow: /ajax/pagelet/generic.php/PagePostsSectionPagelet\nAllow: /careers/\nAllow: /safety"
-            },
-            {
-              "id": 2,
-              "url": "https://tavily.com/knowledge/company/ViSzaYT5XL7a",
-              "title": "Czekoladziarnia",
-              "summary": "# Czekoladziarnia\nID: ViSzaYT5XL7a\nWebsite: www.faceebook.com\nHeadquarters: Gliwice, Poland\nLinkedIn: www.linkedin.com/company/czekoladziarnia · 3 followers\nIndustry: Restaurants\nCompany type: Private\nBusiness model: B2C, B2B\nSaaS: no"
-            },
-            {
-              "id": 3,
-              "url": "https://tavily.com/knowledge/company/2KIlaStsY7c3",
-              "title": "Athepoo Handicrafts",
-              "summary": "# Athepoo Handicrafts\nID: 2KIlaStsY7c3\nWebsite: www.faceebook.com\nHeadquarters: Veerappanchatram, Tamil Nadu, India\nLinkedIn: www.linkedin.com/company/athepoo-handicrafts · 0 followers\nIndustry: Retail\nBusiness model: B2C, B2B\nSaaS: no"
-            }
-          ]
-        },
-        {
-          "role": "user",
-          "text": "is this aI",
-          "timestamp": "2026-12-04T11:26:53.581Z",
-          "imageUrl": "/uploads/manual/MANUAL-1796383558481/1796383613579-_sample.pdf",
-          "imageName": "_sample.pdf"
-        },
-        {
-          "role": "assistant",
-          "text": "RISK LEVEL: SAFE\n\nWHY:\n- No obvious signs of AI image generation detected.\n- Clean, uniform document background found (Background consistency: 100%).\n\nRECOMMENDATION:\n- Visual background looks clean, but always verify the sender and payment details.",
-          "timestamp": "2026-12-04T11:26:53.585Z",
-          "messageType": "analysis",
-          "forensicImageUrl": "/uploads/manual/MANUAL-1796383558481/heatmap-c530949a-ea17-41c5-8c49-d5a42d8de306.png"
+          "sources": []
         }
       ],
       "archived_messages": [],
-      "created_at": "2026-12-04T11:25:58.481Z",
-      "updated_at": "2026-12-04T11:26:53.585Z"
+      "created_at": "2026-12-04T13:07:59.944Z",
+      "updated_at": "2026-12-04T13:08:01.633Z"
     },
     {
       "id": "MANUAL-1796023683241",

@@ -50,7 +50,7 @@ const isWindows = process.platform === "win32";
 const pythonExecutable = isWindows
   ? path.join(__dirname, "python/venv/Scripts/python.exe")
   : path.join(__dirname, "python/venv/bin/python");
-const pythonScript = path.join(__dirname, "python/ocr_service.py");
+const pythonScript = path.join(__dirname, "python/forensics/ocr_service.py");
 
 const ocrProcess = spawn(pythonExecutable, [pythonScript], {
   stdio: ["pipe", "pipe", "inherit"], // stdin write, stdout read, stderr output
@@ -91,7 +91,10 @@ function scanImageWithLocalOCR(imagePath) {
 }
 
 // general function convert pdf to png from python, if needed
-const pdfConverterScript = path.join(__dirname, "python/pdf_converter.py");
+const pdfConverterScript = path.join(
+  __dirname,
+  "python/forensics/pdf_converter.py",
+);
 
 function convertPdfIfNeeded(filePath) {
   return new Promise((resolve, reject) => {
