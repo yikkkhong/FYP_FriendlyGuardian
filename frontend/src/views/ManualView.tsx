@@ -186,91 +186,11 @@ export const ManualView: React.FC<ManualViewProps> = ({
     composerRef.current?.setQueryText(question);
   };
 
-  // ---------------------------------------------------------------
-
-  // // use text to speech hook
-  // const { speak, stop } = useTextToSpeech();
-  // // const isVoiceInputRef = useRef(false);
-  // const shouldSpeakNextAIReplyRef = useRef(false);
-  // const prevMessagesCountRef = useRef(messages.length);
-
-  // // Listen for new messages: If the current turn involves a voice conversation, the AI ​​automatically reads the response aloud.
-  // useEffect(() => {
-  //   if (messages.length > prevMessagesCountRef.current) {
-  //     const latestMsg = messages[messages.length - 1];
-
-  //     // Must be a new AI message, and the current conversation was triggered by voice
-  //     if (
-  //       latestMsg &&
-  //       latestMsg.sender === "ai" &&
-  //       shouldSpeakNextAIReplyRef.current
-  //     ) {
-  //       shouldSpeakNextAIReplyRef.current = false; // Reset the flag to avoid reading the next AI message aloud by default
-
-  //       // Determine the language of the message based on whether it contains Chinese characters
-  //       const isChinese = /[\u4e00-\u9fa5]/.test(latestMsg.text);
-  //       speak(latestMsg.text, isChinese ? "zh-CN" : "en-US");
-  //     }
-  //   }
-  //   prevMessagesCountRef.current = messages.length;
-  // }, [messages, speak]);
-
-  // // When the user switches conversations or exits, immediately stop the current speech
-  // useEffect(() => {
-  //   stop();
-  //   shouldSpeakNextAIReplyRef.current = false;
-  // }, [activeConversationId, stop]);
-
-  // useEffect(() => {
-  //   if (renamingId && renameInputRef.current) {
-  //     renameInputRef.current.focus();
-  //     renameInputRef.current.select();
-  //   }
-  // }, [renamingId]);
-
-  // useEffect(() => {
-  //   const close = () => setMenuOpenId(null);
-  //   if (menuOpenId) {
-  //     window.addEventListener("click", close);
-  //     return () => window.removeEventListener("click", close);
-  //   }
-  // }, [menuOpenId]);
-
   const activeConversation = conversations.find(
     (c) => c.id === activeConversationId,
   );
   const activeTitle = activeConversation?.title || "New check";
   const hasMessages = messages.length > 0;
-
-  // const beginRename = (conversation: ManualConversationSummary) => {
-  //   setRenamingId(conversation.id);
-  //   setRenameValue(conversation.title || "New check");
-  //   setMenuOpenId(null);
-  // };
-
-  // const commitRename = () => {
-  //   if (!renamingId) return;
-  //   const next = renameValue.trim();
-  //   if (next) {
-  //     onRenameConversation(renamingId, next);
-  //   }
-  //   setRenamingId(null);
-  // };
-
-  // const requestDelete = (conversation: ManualConversationSummary) => {
-  //   setMenuOpenId(null);
-  //   if ((conversation.message_count || 0) > 0) {
-  //     setConfirmDeleteId(conversation.id);
-  //   } else {
-  //     onDeleteConversation(conversation.id);
-  //   }
-  // };
-
-  // const confirmDelete = () => {
-  //   if (!confirmDeleteId) return;
-  //   onDeleteConversation(confirmDeleteId);
-  //   setConfirmDeleteId(null);
-  // };
 
   return (
     <div className="manual-workspace">

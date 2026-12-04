@@ -17,25 +17,6 @@ def load_image(filepath: str) -> np.ndarray:
     if not path.exists():
         raise FileNotFoundError(f"File Not Found: {path.resolve()}")
 
-    # # detect pdf by file signature, even without a .pdf extension
-    # with open(str(path), "rb") as f:
-    #     header = f.read(4)
-    # is_pdf = (header == b"%PDF") or (path.suffix.lower() == ".pdf")
-
-    # if is_pdf:
-    #     with pymupdf.open(str(path), filetype="pdf") as doc:
-    #         page = doc[0]
-    #         pix = page.get_pixmap(
-    #             dpi=DPI,
-    #             colorspace=pymupdf.csRGB,
-    #             alpha=False
-    #         )
-    #         img_rgb = np.frombuffer(pix.samples, dtype=np.uint8).reshape((pix.height, pix.width, 3))
-    #         image = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2BGR)
-    # else:
-    #     img_data = np.fromfile(str(path), dtype=np.uint8)
-    #     image = cv2.imdecode(img_data, cv2.IMREAD_COLOR)
-
     # Use IMREAD_UNCHANGED to read transparent PNGs with 4 channels (BGRA)
     img_data = np.fromfile(str(path), dtype=np.uint8)
     image = cv2.imdecode(img_data, cv2.IMREAD_UNCHANGED)
@@ -100,11 +81,6 @@ def analyze_plain_color(image: np.ndarray, heatmap_out_path=None) -> dict:
         cv2.imencode(".png", heatmap)[1].tofile(heatmap_out_path)
     dominant_count = counts[dominant_color_idx]
     dominant_ratio = (dominant_count / total_pixels) * 100.0
-
-    # tell is it real
-    # more strict version
-    # is_real = (unique_colors == 1 and dominant_ratio == 100.0) or \
-    #         (np.all(std < 0.05) and unique_colors <= 2 and dominant_ratio >= 99.9)
 
     # less strict version
     is_real = (dominant_ratio >= 99.8) or \

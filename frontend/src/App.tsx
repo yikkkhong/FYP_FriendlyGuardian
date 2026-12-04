@@ -38,7 +38,7 @@ const App: React.FC = () => {
     if (pendingGuidance) {
       const lang = /[\u4e00-\u9fff]/.test(pendingGuidance) ? "zh-CN" : "en-US";
       const latestMessage = manualMessages[manualMessages.length - 1];
-      speak(pendingGuidance, lang, 0.80, latestMessage);
+      speak(pendingGuidance, lang, 0.8, latestMessage);
       setPendingGuidance("");
     }
   }, [pendingGuidance, manualMessages, speak]);
@@ -275,39 +275,11 @@ const App: React.FC = () => {
 
     try {
       if (isAiCheck) {
-        const res = await fetch(
-          "/api/analyze-plain-color",
-          {
-            method: "POST",
-            body: formData,
-          },
-        );
+        const res = await fetch("/api/analyze-plain-color", {
+          method: "POST",
+          body: formData,
+        });
         const data = await res.json();
-
-        // // format text for ThreatReportCard to trigger card display automatically
-        // const riskLevel = data.isReal ? "SAFE" : "HIGH";
-        // const verdict = data.isReal
-        //   ? "REAL (Physical Authentic)"
-        //   : "AI GENERATED";
-        // const detail = data.isReal
-        //   ? `Solid background pixels verified authentic (Uniform ratio: ${data.dominantRatio}%).`
-        //   : `Background noise variance detected, matching AI generative patterns (Dominant ratio: ${data.dominantRatio}%).`;
-
-        // const formattedCard = [
-        //   `RISK LEVEL: ${riskLevel}`,
-        //   `WHY:\n- Verdict: ${verdict}\n- ${detail}`,
-        //   `RECOMMENDATION:\n- ${data.isReal ? "File background verified authentic." : "Likely AI-generated or tampered. Proceed with caution."}`,
-        // ].join("\n\n");
-
-        // setManualMessages((prev) => [
-        //   ...prev,
-        //   {
-        //     sender: "ai",
-        //     text: formattedCard,
-        //     messageType: "analysis",
-        //     time: new Date().toLocaleTimeString(),
-        //   },
-        // ]);
 
         if (data.conversations) {
           setManualConversations(data.conversations);
@@ -332,7 +304,10 @@ const App: React.FC = () => {
         }
         if (isAudio && data.audioProfile?.tier === 3) {
           setTextSize("large");
-          addNotification("Senior Care Mode activated (Large text & slow voice guidance).", "info");
+          addNotification(
+            "Senior Care Mode activated (Large text & slow voice guidance).",
+            "info",
+          );
           setPendingGuidance(data.analysis || "");
         }
 
@@ -442,19 +417,35 @@ const App: React.FC = () => {
 
   // Export the active chat locally, including its saved attachment references.
   const handleExportReport = () => {
-    const title = manualConversations.find(c => c.id === activeManualConversationId)?.title || "New check";
+    const title =
+      manualConversations.find((c) => c.id === activeManualConversationId)
+        ?.title || "New check";
     const now = new Date();
-    const entries = manualMessages.map(message => [
-      `[${message.time}] ${message.sender === "user" ? "User" : "Guardian"}`,
-      message.text,
-      ...(message.sources || []).map(source => `Source: ${source.url}`),
-      message.forensicImageUrl && `Pixel noise map: ${message.forensicImageUrl}`,
-      message.imageName && `Attachment: ${message.imageName}`,
-      message.imageUrl && !message.imageUrl.startsWith("blob:") && message.imageUrl,
-    ].filter(Boolean).join("\n"));
-    const report = ["Friendly Guardian Incident Report", title, `Exported: ${now.toLocaleString()}`,
-      "", entries.join("\n\n")].join("\n");
-    const url = URL.createObjectURL(new Blob([report], { type: "text/plain;charset=utf-8" }));
+    const entries = manualMessages.map((message) =>
+      [
+        `[${message.time}] ${message.sender === "user" ? "User" : "Guardian"}`,
+        message.text,
+        ...(message.sources || []).map((source) => `Source: ${source.url}`),
+        message.forensicImageUrl &&
+          `Pixel noise map: ${message.forensicImageUrl}`,
+        message.imageName && `Attachment: ${message.imageName}`,
+        message.imageUrl &&
+          !message.imageUrl.startsWith("blob:") &&
+          message.imageUrl,
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    );
+    const report = [
+      "Friendly Guardian Incident Report",
+      title,
+      `Exported: ${now.toLocaleString()}`,
+      "",
+      entries.join("\n\n"),
+    ].join("\n");
+    const url = URL.createObjectURL(
+      new Blob([report], { type: "text/plain;charset=utf-8" }),
+    );
     const link = document.createElement("a");
     link.href = url;
     link.download = `FriendlyGuardian-Report-${now.toLocaleDateString("sv-SE")}.txt`;
@@ -473,7 +464,9 @@ const App: React.FC = () => {
       {/* top nav bar */}
       <Header
         textSize={textSize}
-        toggleTextSize={() => setTextSize(size => size === "normal" ? "large" : "normal")}
+        toggleTextSize={() =>
+          setTextSize((size) => (size === "normal" ? "large" : "normal"))
+        }
         isConnected={isConnected}
         notifications={notifications}
         onMarkAsRead={handleMarkAsRead}
@@ -483,20 +476,22 @@ const App: React.FC = () => {
       />
 
       <main className="stage-viewport">
-        <ReportSpeechRate.Provider value={textSize === "large" || sessionTier === 3 ? 0.80 : 0.95}>
-        {/* ) : ( */}
-        <ManualView
-          messages={manualMessages}
-          isLoading={isManualLoading}
-          conversations={manualConversations}
-          activeConversationId={activeManualConversationId}
-          onSendMessage={handleSendManualMessage}
-          onUploadImage={handleUploadImage}
-          onRenameConversation={handleRenameManualConversation}
-          onDeleteConversation={handleDeleteManualConversation}
-          onExportReport={handleExportReport}
-          onResetProfile={handleResetProfile}
-        />
+        <ReportSpeechRate.Provider
+          value={textSize === "large" || sessionTier === 3 ? 0.8 : 0.95}
+        >
+          {/* ) : ( */}
+          <ManualView
+            messages={manualMessages}
+            isLoading={isManualLoading}
+            conversations={manualConversations}
+            activeConversationId={activeManualConversationId}
+            onSendMessage={handleSendManualMessage}
+            onUploadImage={handleUploadImage}
+            onRenameConversation={handleRenameManualConversation}
+            onDeleteConversation={handleDeleteManualConversation}
+            onExportReport={handleExportReport}
+            onResetProfile={handleResetProfile}
+          />
         </ReportSpeechRate.Provider>
       </main>
     </div>

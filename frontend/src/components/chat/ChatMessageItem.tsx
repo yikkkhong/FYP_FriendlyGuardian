@@ -25,17 +25,22 @@ export interface WebSource {
   summary: string;
 }
 
-export type AttachmentPreview = {
-  src: string;
-  name: string;
-  isPdf: boolean;
-  heatmap?: boolean;
-} | { name: string; sources: WebSource[]; isPdf?: false };
+export type AttachmentPreview =
+  | {
+      src: string;
+      name: string;
+      isPdf: boolean;
+      heatmap?: boolean;
+    }
+  | { name: string; sources: WebSource[]; isPdf?: false };
 
 interface ChatMessageItemProps {
   message: ManualMessage;
   isLatest: boolean;
-  onPreviewAttachment: (preview: AttachmentPreview, trigger: HTMLButtonElement) => void;
+  onPreviewAttachment: (
+    preview: AttachmentPreview,
+    trigger: HTMLButtonElement,
+  ) => void;
 }
 
 export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
@@ -53,7 +58,8 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
   const showRiskCard = !isUser && isAnalysisMessage && !!report;
   const imageSrc = resolveImageUrl(message.imageUrl);
   const audioExtension = /\.(mp3|wav|m4a|ogg|webm)$/i;
-  const isAudio = audioExtension.test(message.imageName || "") ||
+  const isAudio =
+    audioExtension.test(message.imageName || "") ||
     audioExtension.test(imageSrc?.split(/[?#]/)[0] || "");
 
   const isPdf =
@@ -88,11 +94,18 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
                 type="button"
                 className="manual-image-preview-link"
                 aria-label={`Preview ${message.imageName || (isPdf ? "PDF" : "image")}`}
-                onClick={(event) => onPreviewAttachment({
-                  src: imageSrc,
-                  name: message.imageName || (isPdf ? "Document.pdf" : "Uploaded image"),
-                  isPdf: Boolean(isPdf),
-                }, event.currentTarget)}
+                onClick={(event) =>
+                  onPreviewAttachment(
+                    {
+                      src: imageSrc,
+                      name:
+                        message.imageName ||
+                        (isPdf ? "Document.pdf" : "Uploaded image"),
+                      isPdf: Boolean(isPdf),
+                    },
+                    event.currentTarget,
+                  )
+                }
                 style={
                   isPdf
                     ? {
@@ -133,24 +146,19 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
               </button>
             </div>
           )}
-          {/* {message.text &&
-            !message.text.startsWith("[Uploaded Screenshot:") &&
-            message.text}
-          {message.text?.startsWith("[Uploaded Screenshot:") &&
-            !imageSrc &&
-            message.text}
-          {imageSrc && message.imageName && (
-            <span className="manual-image-caption">{message.imageName}</span>
-          )}
-          </div> */}
-          {/* show text message also with image/file uploaded */}
           {shouldShowText && (
             <div className="user-query-bubble">{message.text}</div>
           )}
         </div>
       ) : showRiskCard && report ? (
-        <ThreatReportCard report={report} speechOwner={message} isNew={isLatest}
-          sources={sources} forensicImageUrl={forensicImageUrl} onPreviewAttachment={onPreviewAttachment} />
+        <ThreatReportCard
+          report={report}
+          speechOwner={message}
+          isNew={isLatest}
+          sources={sources}
+          forensicImageUrl={forensicImageUrl}
+          onPreviewAttachment={onPreviewAttachment}
+        />
       ) : (
         // <div className="plain-ai-bubble">{m.text}</div>
         <AiResponseCard content={message.text} />

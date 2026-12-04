@@ -25,15 +25,8 @@ export const ChatEmptyState: React.FC<ChatEmptyStateProps> = ({
 }) => {
   return (
     <div className="manual-empty-state">
-      {/* <div className="guardian-orb" aria-hidden="true">
-        <GuardianMark />
-      </div> */}
       <img src="/mascot.svg" alt="Guardian" className="mascot-icon" />
       <h2>Is this a scam?</h2>
-      {/* <p>
-        Paste a suspicious SMS, email, link, or bank account <br />
-        Your Guardian AI checks it instantly
-      </p> */}
       <p>
         ... or just an AI generated image? <br />
       </p>
@@ -59,7 +52,6 @@ export const ChatEmptyState: React.FC<ChatEmptyStateProps> = ({
         <button
           type="button"
           className="manual-suggestion-chip"
-          //   onClick={() => handleNextQuestion()}
           onClick={onGeneralQuestion}
           disabled={isLoading}
         >
