@@ -2,6 +2,8 @@
 
 A login-free, cross-device responsive web application protecting elderly consumers and SMEs in Malaysia against text, voice, and document-based scams.
 
+> **Note:** Ready-to-use sample files are included in the `media/` folder for immediate testing, no need to prepare your own test data.
+
 ## Features
 
 - **Multi-Modal Verification:** Supports pasted text, one-tap clipboard paste, desktop screenshot pasting (`Ctrl+V`), uploaded images (`JPG`, `PNG`), commercial invoices (`PDF`), and voice recordings (`MP3`, `WAV`).
