@@ -16,7 +16,7 @@ require("dotenv").config();
 const {
   registerManualSocket,
   setupManualRoutes,
-} = require("./AI/ManualMode/manualHandler");
+} = require("./AI/intentRouter");
 
 // INITIALIZE APP AND SERVER
 const app = express();
